@@ -13,7 +13,7 @@ interface StepSingleChoiceProps {
   subtitle?: string;
   options: FlowOption[];
   guideText?: string;
-  onNext: (selectedId: string) => void;
+  onNext: (selectedId: string) => void | Promise<void>;
 }
 
 export function StepSingleChoice({
@@ -24,20 +24,31 @@ export function StepSingleChoice({
   onNext,
 }: StepSingleChoiceProps) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittingId, setSubmittingId] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   const handleSelect = useCallback(
     (id: string) => {
+      if (isSubmitting) return;
       setSelected(id);
+      setSubmittingId(id);
+      setIsSubmitting(true);
       if (SELECTION_DELAY_MS === 0) {
-        onNext(id);
+        void Promise.resolve(onNext(id)).finally(() => {
+          setIsSubmitting(false);
+          setSubmittingId(null);
+        });
         return;
       }
       setTimeout(() => {
-        onNext(id);
+        void Promise.resolve(onNext(id)).finally(() => {
+          setIsSubmitting(false);
+          setSubmittingId(null);
+        });
       }, SELECTION_DELAY_MS);
     },
-    [onNext],
+    [isSubmitting, onNext],
   );
 
   if (selected && !options.some((option) => option.value === selected)) {
@@ -64,7 +75,7 @@ export function StepSingleChoice({
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={shouldReduceMotion ? undefined : { delay: 0.03 }}
-          className="text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3 text-white leading-tight"
+          className="mb-2 text-2xl leading-tight text-foreground sm:mb-3 sm:text-3xl md:text-4xl"
         >
           {title}
         </m.h2>
@@ -74,7 +85,7 @@ export function StepSingleChoice({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? undefined : { delay: 0.2 }}
-            className="text-base sm:text-lg text-zinc-400 mb-3 sm:mb-4"
+            className="mb-3 text-base text-muted-foreground sm:mb-4 sm:text-lg"
           >
             {subtitle}
           </m.p>
@@ -85,18 +96,19 @@ export function StepSingleChoice({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? undefined : { delay: 0.25 }}
-            className="mb-6 sm:mb-8 p-3 sm:p-4 bg-gradient-to-r from-amber-500/10 to-blue-500/10 border border-amber-500/20 rounded-xl"
+            className="mb-6 rounded-xl border border-accent-amber/20 bg-gradient-to-r from-accent-amber/10 to-accent-blue/10 p-3 sm:mb-8 sm:p-4"
           >
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
               {guideText}
             </p>
           </m.div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-3">
           {options.map((option, index) => {
             const Icon = getIcon(option.icon);
             const isSelected = selected === option.value;
+            const isLoading = isSubmitting && submittingId === option.value;
 
             return (
               <m.button
@@ -112,33 +124,35 @@ export function StepSingleChoice({
                 }
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                 onClick={() => handleOptionClick(option.value)}
+                disabled={isSubmitting}
+                aria-busy={isLoading}
                 aria-pressed={isSelected}
-                className={`relative p-4 sm:p-6 rounded-2xl border-2 text-left transition-all overflow-hidden group min-h-[140px] sm:min-h-[160px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+                className={`group relative min-h-[140px] overflow-hidden rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-[160px] sm:p-6 touch-manipulation ${
                   isSelected
-                    ? "bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500 shadow-xl shadow-amber-500/20"
-                    : "bg-black/40 border-zinc-800/80 hover:border-amber-500/50 hover:bg-black/60 backdrop-blur-sm"
-                }`}
+                    ? "border-accent-amber bg-gradient-to-br from-accent-amber/20 to-accent-amber/10 shadow-xl shadow-accent-amber/20"
+                    : "border-border/80 bg-card/40 backdrop-blur-sm hover:border-accent-amber/50 hover:bg-card/60"
+                } ${isSubmitting ? "cursor-wait" : ""}`}
               >
                 {!shouldReduceMotion && (
                   <m.div
-                    className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute inset-0 bg-gradient-to-br from-accent-amber/10 to-accent-blue/10 opacity-0 transition-opacity group-hover:opacity-100"
                     initial={false}
                   />
                 )}
 
                 <div className="relative z-10">
-                  <div className="flex items-start justify-between mb-3 sm:mb-4">
+                  <div className="mb-3 flex items-start justify-between sm:mb-4">
                     <div
                       className={`p-2.5 sm:p-3 rounded-xl ${
                         isSelected
-                          ? "bg-gradient-to-br from-amber-500 to-amber-600 shadow-lg shadow-amber-500/30"
-                          : "bg-zinc-900/70 group-hover:bg-amber-500/20 border border-zinc-800/80"
+                          ? "bg-accent-amber shadow-lg shadow-accent-amber/30"
+                          : "border border-border/80 bg-card/70 group-hover:bg-accent-amber/20"
                       } transition-all`}
                     >
                       {Icon && (
                         <Icon
                           className={`w-5 h-5 sm:w-6 sm:h-6 ${
-                            isSelected ? "text-black" : "text-amber-400"
+                            isSelected ? "text-primary-foreground" : "text-accent-amber"
                           }`}
                         />
                       )}
@@ -154,21 +168,25 @@ export function StepSingleChoice({
                               rotate: isSelected ? 0 : 180,
                             }
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center"
+                      className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-accent-amber to-accent-amber/80 sm:h-6 sm:w-6"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black" />
+                      {isLoading ? (
+                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-foreground/40 border-t-primary-foreground" />
+                      ) : (
+                        <CheckCircle2 className="h-3.5 w-3.5 text-primary-foreground sm:h-4 sm:w-4" />
+                      )}
                     </m.div>
                   </div>
 
                   <h3
                     className={`text-lg sm:text-xl mb-4 ${
-                      isSelected ? "text-amber-400" : "text-white"
+                      isSelected ? "text-accent-amber" : "text-foreground"
                     } transition-colors leading-tight`}
                   >
                     {option.label}
                   </h3>
                   {option.description && (
-                    <p className="text-xs sm:text-sm text-zinc-400">
+                    <p className="text-xs text-muted-foreground sm:text-sm">
                       {option.description}
                     </p>
                   )}
@@ -176,7 +194,7 @@ export function StepSingleChoice({
 
                 {isSelected && (
                   <m.div
-                    className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-amber-600"
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-accent-amber to-accent-amber/70"
                     initial={shouldReduceMotion ? false : { scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={shouldReduceMotion ? undefined : { duration: 0.3 }}

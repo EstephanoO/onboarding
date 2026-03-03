@@ -20,7 +20,7 @@ interface StepFormProps {
   subtitle?: string;
   guideText?: string;
   fields: FormField[];
-  onNext: (formData: Record<string, string>) => void;
+  onNext: (formData: Record<string, string>) => void | Promise<void>;
 }
 
 export function StepForm({
@@ -34,6 +34,7 @@ export function StepForm({
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [showSocialLinks, setShowSocialLinks] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = useCallback((id: string, value: string) => {
     setFormData((prev) => ({
@@ -51,11 +52,13 @@ export function StepForm({
   const handleSubmit = useCallback(
     (event: React.FormEvent) => {
       event.preventDefault();
-      if (isFormValid()) {
-        onNext(formData);
-      }
+      if (!isFormValid() || isSubmitting) return;
+      setIsSubmitting(true);
+      void Promise.resolve(onNext(formData)).finally(() => {
+        setIsSubmitting(false);
+      });
     },
-    [isFormValid, onNext, formData],
+    [isFormValid, isSubmitting, onNext, formData],
   );
 
   const handleInputChange = useCallback(
@@ -93,7 +96,7 @@ export function StepForm({
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={shouldReduceMotion ? undefined : { delay: 0.03 }}
-          className="text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3 text-white leading-tight"
+          className="mb-2 text-2xl leading-tight text-foreground sm:mb-3 sm:text-3xl md:text-4xl"
         >
           {title}
         </m.h2>
@@ -103,7 +106,7 @@ export function StepForm({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? undefined : { delay: 0.12 }}
-            className="text-base sm:text-lg text-zinc-400 mb-3 sm:mb-4"
+            className="mb-3 text-base text-muted-foreground sm:mb-4 sm:text-lg"
           >
             {subtitle}
           </m.p>
@@ -114,9 +117,9 @@ export function StepForm({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? undefined : { delay: 0.18 }}
-            className="mb-6 sm:mb-8 p-3 sm:p-4 bg-gradient-to-r from-amber-500/10 to-blue-500/10 border border-amber-500/20 rounded-xl"
+            className="mb-6 rounded-xl border border-accent-amber/20 bg-gradient-to-r from-accent-amber/10 to-accent-blue/10 p-3 sm:mb-8 sm:p-4"
           >
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
               {guideText}
             </p>
           </m.div>
@@ -190,10 +193,10 @@ export function StepForm({
                     onBlur={handleFieldBlur}
                     placeholder={field.placeholder}
                     {...(field.required === true && { required: true })}
-                    className={`w-full px-4 py-3 sm:py-3.5 bg-black/40 border-2 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none transition-all backdrop-blur-sm text-base touch-manipulation ${
+                    className={`w-full rounded-xl border-2 bg-card/40 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground backdrop-blur-sm transition-all focus:outline-none sm:py-3.5 touch-manipulation ${
                       focusedField === field.id
-                        ? "border-amber-500 ring-2 ring-amber-500/20"
-                        : "border-zinc-800/80 hover:border-zinc-700"
+                        ? "border-accent-amber ring-2 ring-accent-amber/20"
+                        : "border-border/80 hover:border-border/70"
                     }`}
                   />
                 )}
@@ -201,13 +204,13 @@ export function StepForm({
             ))}
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border border-zinc-800/80 bg-black/40 px-4 py-3 text-sm text-zinc-300">
+          <div className="flex items-center gap-3 rounded-2xl border border-border/80 bg-card/40 px-4 py-3 text-sm text-muted-foreground">
             <input
               id="show-social-links"
               type="checkbox"
               checked={showSocialLinks}
               onChange={(event) => setShowSocialLinks(event.target.checked)}
-              className="h-4 w-4 rounded border-zinc-700 bg-black/60 text-amber-500 focus:ring-2 focus:ring-amber-500/30"
+              className="h-4 w-4 rounded border-border/70 bg-card/60 text-accent-amber focus:ring-2 focus:ring-accent-amber/30"
             />
             <label htmlFor="show-social-links" className="cursor-pointer">
               Agregar redes sociales (opcional)
@@ -220,20 +223,29 @@ export function StepForm({
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? undefined : { delay: 0.3 }}
             whileHover={
-              shouldReduceMotion ? undefined : { scale: isFormValid() ? 1.02 : 1 }
+              shouldReduceMotion
+                ? undefined
+                : { scale: isFormValid() && !isSubmitting ? 1.02 : 1 }
             }
             whileTap={
-              shouldReduceMotion ? undefined : { scale: isFormValid() ? 0.98 : 1 }
+              shouldReduceMotion
+                ? undefined
+                : { scale: isFormValid() && !isSubmitting ? 0.98 : 1 }
             }
-            disabled={!isFormValid()}
-            className={`mx-auto w-full sm:w-auto min-w-[220px] px-6 sm:px-10 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-2 transition-all border-2 text-base sm:text-lg touch-manipulation ${
-              isFormValid()
-                ? "bg-gradient-to-r from-amber-500 to-amber-600 hover:shadow-2xl hover:shadow-amber-500/20 active:shadow-amber-500/40 border-amber-400/50 text-black font-medium"
-                : "bg-zinc-900/40 border-zinc-800/80 opacity-40 cursor-not-allowed text-zinc-500"
+            disabled={!isFormValid() || isSubmitting}
+            aria-busy={isSubmitting}
+            className={`mx-auto flex w-full min-w-[220px] items-center justify-center gap-2 rounded-full border-2 px-6 py-3.5 text-base transition-all sm:w-auto sm:px-10 sm:py-4 sm:text-lg touch-manipulation ${
+              isFormValid() && !isSubmitting
+                ? "border-accent-amber/50 bg-gradient-to-r from-accent-amber to-accent-amber/70 font-medium text-primary-foreground hover:shadow-2xl hover:shadow-accent-amber/20 active:shadow-accent-amber/40"
+                : "cursor-not-allowed border-border/80 bg-card/40 text-muted-foreground opacity-40"
             }`}
           >
-            <span>Continuar</span>
-            <ChevronRight className="w-5 h-5" />
+            <span>{isSubmitting ? "Guardando" : "Continuar"}</span>
+            {isSubmitting ? (
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/40 border-t-primary-foreground" />
+            ) : (
+              <ChevronRight className="w-5 h-5" />
+            )}
           </m.button>
         </form>
       </m.div>

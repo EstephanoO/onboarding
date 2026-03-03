@@ -1,0 +1,177 @@
+erDiagram
+    CLIENTS ||--o{ CLIENT_MEMBERSHIPS : has
+    USERS ||--o{ CLIENT_MEMBERSHIPS : joins
+    CLIENTS ||--o{ ONBOARDING_RECORDS : owns
+    USERS ||--o{ ONBOARDING_RECORDS : creates
+    CLIENTS ||--o{ AGENDA_BOARDS : schedules
+    AGENDA_BOARDS ||--|{ AGENDA_LISTS : contains
+    AGENDA_LISTS ||--|{ AGENDA_CARDS : includes
+    AGENDA_CARDS ||--o{ AGENDA_CARD_ASSIGNEES : assigns
+    USERS ||--o{ AGENDA_CARD_ASSIGNEES : executes
+    CLIENTS ||--o{ SOCIAL_POSTS : publishes
+    SOCIAL_POSTS ||--o{ SOCIAL_COMMENTS : receives
+    SOCIAL_POSTS ||--o{ SOCIAL_ANALYSIS : analyzed
+    CLIENTS ||--o{ COMPETITOR_SNAPSHOTS : tracks
+    COMPETITOR_SNAPSHOTS ||--|{ COMPETITOR_PROFILES : includes
+    CLIENTS ||--o{ INSIGHTS_SNAPSHOTS : summarizes
+
+    CLIENTS {
+        uuid id
+        string status
+        string political_level
+        string political_role
+        string political_party
+        string first_name
+        string last_name
+        date birth_date
+        string gender
+        string birth_place
+        string residence
+        string primary_strategy
+        string strategy_combination
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz deleted_at
+    }
+
+    USERS {
+        uuid id
+        string name
+        string email
+        string phone
+        string avatar_url
+        string status
+        jsonb profile
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz deleted_at
+    }
+
+    CLIENT_MEMBERSHIPS {
+        uuid id
+        uuid client_id
+        uuid user_id
+        string role
+        string status
+        jsonb permissions
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    ONBOARDING_RECORDS {
+        uuid id
+        uuid client_id
+        uuid created_by_user_id
+        string status
+        jsonb context
+        jsonb plan
+        jsonb notes
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    AGENDA_BOARDS {
+        uuid id
+        uuid client_id
+        string name
+        string type
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    AGENDA_LISTS {
+        uuid id
+        uuid board_id
+        string name
+        int position
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    AGENDA_CARDS {
+        uuid id
+        uuid client_id
+        uuid list_id
+        string title
+        string content
+        timestamptz due_at
+        string kind
+        string status
+        string[] labels
+        int position
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    AGENDA_CARD_ASSIGNEES {
+        uuid id
+        uuid card_id
+        uuid user_id
+        string role
+        timestamptz assigned_at
+    }
+
+    SOCIAL_POSTS {
+        uuid id
+        uuid client_id
+        string platform
+        string external_id
+        string post_id
+        string url
+        string content
+        string author
+        timestamptz published_at
+        timestamptz scraped_at
+        jsonb metrics
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    SOCIAL_COMMENTS {
+        uuid id
+        uuid post_id
+        string sentiment
+        float score
+        string comment
+        timestamptz created_at
+    }
+
+    SOCIAL_ANALYSIS {
+        uuid id
+        uuid post_id
+        string model
+        string model_version
+        jsonb payload
+        timestamptz analyzed_at
+        timestamptz expires_at
+        timestamptz created_at
+    }
+
+    COMPETITOR_SNAPSHOTS {
+        uuid id
+        uuid client_id
+        string source
+        string model_version
+        timestamptz created_at
+    }
+
+    COMPETITOR_PROFILES {
+        uuid id
+        uuid snapshot_id
+        string name
+        string party
+        string focus
+        jsonb socials
+        jsonb metrics
+        timestamptz created_at
+    }
+
+    INSIGHTS_SNAPSHOTS {
+        uuid id
+        uuid client_id
+        string source
+        string model_version
+        jsonb payload
+        timestamptz created_at
+        timestamptz updated_at
+    }

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 101,
+    "competitor_id": "contrincante-1",
+    "platform": "FB",
+    "content": "Recorrido territorial con vecinos de la zona norte.",
+    "published_at": "2026-01-17 10:30:00",
+    "metrics": { "likes": 210, "comments": 32, "shares": 12 }
+  },
+  {
+    "id": 102,
+    "competitor_id": "contrincante-1",
+    "platform": "IG",
+    "content": "Encuentro con lideres juveniles en el distrito.",
+    "published_at": "2026-01-18 15:10:00",
+    "metrics": { "likes": 180, "comments": 28, "shares": 6 }
+  },
+  {
+    "id": 201,
+    "competitor_id": "contrincante-2",
+    "platform": "FB",
+    "content": "Propuesta economica para comerciantes locales.",
+    "published_at": "2026-01-16 12:05:00",
+    "metrics": { "likes": 130, "comments": 18, "shares": 4 }
+  },
+  {
+    "id": 202,
+    "competitor_id": "contrincante-2",
+    "platform": "TT",
+    "content": "Mensaje rapido sobre apoyo a emprendedores.",
+    "published_at": "2026-01-18 09:40:00",
+    "metrics": { "likes": 220, "comments": 34, "shares": 14 }
+  },
+  {
+    "id": 301,
+    "competitor_id": "contrincante-3",
+    "platform": "IG",
+    "content": "Foro de educacion con docentes locales.",
+    "published_at": "2026-01-15 19:20:00",
+    "metrics": { "likes": 160, "comments": 21, "shares": 9 }
+  }
+]

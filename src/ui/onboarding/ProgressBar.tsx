@@ -56,9 +56,9 @@ export function ProgressBar({
   return (
     <LazyMotion features={domAnimation}>
       <div className="w-full">
-        <div className="relative h-1.5 sm:h-2 bg-zinc-900/60 rounded-full overflow-hidden mb-3 sm:mb-4 border border-zinc-800">
+        <div className="relative mb-3 h-1.5 overflow-hidden rounded-full border border-border bg-card/60 sm:mb-4 sm:h-2">
           <m.div
-            className="absolute inset-y-0 left-0 bg-gradient-to-r from-amber-500 to-amber-600"
+            className="absolute inset-y-0 left-0 bg-gradient-to-r from-accent-amber to-accent-amber/70"
             initial={shouldReduceMotion ? false : { width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={
@@ -72,7 +72,7 @@ export function ProgressBar({
           >
             {!shouldReduceMotion && (
               <m.div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/30 to-transparent"
                 animate={{ x: ["-100%", "200%"] }}
                 transition={{
                   duration: SHIMMER_ANIMATION_DURATION,
@@ -100,10 +100,10 @@ export function ProgressBar({
                 }
               >
                 <m.div
-                  className={`flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 ${
+                  className={`flex h-6 w-6 items-center justify-center rounded-full border-2 sm:h-8 sm:w-8 ${
                     stepIndex <= visibleCurrentStep
-                      ? "bg-gradient-to-br from-amber-500 to-amber-600 border-amber-400/50 shadow-lg shadow-amber-500/20"
-                      : "bg-zinc-900/60 border-zinc-800"
+                      ? "border-accent-amber/50 bg-gradient-to-br from-accent-amber to-accent-amber/70 shadow-lg shadow-accent-amber/20"
+                      : "border-border bg-card/60"
                   }`}
                   animate={
                     shouldReduceMotion || stepIndex !== visibleCurrentStep
@@ -121,13 +121,13 @@ export function ProgressBar({
                   }
                 >
                   {stepIndex < visibleCurrentStep ? (
-                    <Check className="w-3 h-3 sm:w-4 sm:h-4 text-black" />
+                    <Check className="h-3 w-3 text-primary-foreground sm:h-4 sm:w-4" />
                   ) : (
                     <span
                       className={`text-[10px] sm:text-xs ${
                         stepIndex === visibleCurrentStep
-                          ? "text-black font-semibold"
-                          : "text-zinc-500"
+                          ? "font-semibold text-primary-foreground"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {stepNumber}
@@ -140,7 +140,7 @@ export function ProgressBar({
         </div>
 
         <m.div
-          className="text-center mt-2 sm:mt-3 text-xs sm:text-sm text-zinc-400"
+          className="mt-2 text-center text-xs text-muted-foreground sm:mt-3 sm:text-sm"
           initial={shouldReduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={

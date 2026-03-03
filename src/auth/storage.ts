@@ -3,7 +3,7 @@ import { z } from "zod";
 export const AuthSessionSchema = z.object({
   userId: z.string().min(1),
   email: z.string().email(),
-  role: z.enum(["cliente", "admin"]),
+  role: z.enum(["cliente", "admin", "worker"]),
   token: z.string().min(1),
   createdAt: z.string().min(1),
 });

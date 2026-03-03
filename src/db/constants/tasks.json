@@ -1,0 +1,274 @@
+{
+  "board": {
+    "name": "CONSULTORÍA",
+    "type": "trello_board",
+    "lists": [
+      {
+        "name": "ISAAC",
+        "cards": [
+          {
+            "title": "Encontré que podemos utilizar los videos virales de los candidatos a la presidencia y podemos usarlos para crear impacto. Ya tengo los videos de Isaac. Y aplicar esto para todos los candidatos de Renovación.",
+            "labels": ["CREATIVO", "IMPACTO"],
+            "impact": "estrategico",
+            "status": "planned",
+            "objective": "Definir piezas virales para amplificar al candidato.",
+            "links": ["https://drive.google.com/brief-viral-isaac"],
+            "checklists": ["Revisar clips", "Definir narrativa", "Aprobación"],
+            "date": null,
+            "workers": ["ISAAC", "Equipo Operativo"]
+          },
+          {
+            "title": "El equipo de consultoría irá mañana.",
+            "labels": ["COORDINACION"],
+            "impact": "operativo",
+            "status": "planned",
+            "objective": "Alinear el equipo de consultoría para la visita.",
+            "links": ["https://calendar.google.com/agenda/isaac"],
+            "checklists": ["Confirmar agenda", "Enviar brief"],
+            "date": "2026-01-20",
+            "workers": ["ISAAC", "Equipo Operativo"]
+          }
+        ]
+      },
+      {
+        "name": "PUELLES",
+        "cards": [
+          {
+            "title": "Videos virales de Rafael subirlos a su página.",
+            "labels": ["DIGITAL"],
+            "impact": "operativo",
+            "status": "planned",
+            "objective": "Publicar videos virales para engagement local.",
+            "links": ["https://drive.google.com/raf/virales"],
+            "checklists": [],
+            "date": "2026-01-21",
+            "workers": ["PUELLES", "Equipo Comms"]
+          },
+          {
+            "title": "Plantear el tema de Spot cinematográfico.",
+            "labels": ["CREATIVO"],
+            "impact": "estrategico",
+            "status": "planned",
+            "objective": "Definir concepto del spot principal.",
+            "checklists": [],
+            "date": "2026-01-22",
+            "workers": ["PUELLES", "Equipo Comms"]
+          },
+          {
+            "title": "Definición de horario para capacitación de oratoria. Quedó a las 09:00 horas del 19 de enero del 2026",
+            "labels": ["COACHING"],
+            "impact": "operativo",
+            "status": "in_progress",
+            "checklists": [],
+            "date": "2026-01-19T09:00:00",
+            "workers": ["PUELLES", "Equipo Operativo"]
+          },
+          {
+            "title": "Se están haciendo campañas fuerte de crecimiento likes y otra de datos?",
+            "labels": ["CRECIMIENTO"],
+            "impact": "estrategico",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-23",
+            "workers": ["PUELLES", "Equipo Growth"]
+          },
+          {
+            "title": "Un dashboard para ver todos los avances.",
+            "labels": ["DATA"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-24",
+            "workers": ["PUELLES", "Equipo Data"]
+          },
+          {
+            "title": "Entrenamiento en oratoria con Cristian Puelles - Lunes y Viernes de 08:00 a 09:00 horas durante 3 semanas",
+            "labels": ["COACHING"],
+            "impact": "bajo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-20T08:00:00",
+            "workers": ["PUELLES", "Equipo Coaching"]
+          }
+        ]
+      },
+      {
+        "name": "BUSTAMANTE",
+        "cards": [
+          {
+            "title": "Sticker",
+            "content": "Crear sticker para Bustamante",
+            "kind": "asset",
+            "status": "todo",
+            "priority": 2,
+            "assignments": [
+              { "kind": "person", "userId": "USR_JULIO", "role": "executor" },
+              { "kind": "person", "userId": "USR_NATALIA", "role": "executor" }
+            ]
+          },
+          {
+            "title": "Sticker son sus fotos de Bustamante.",
+            "labels": ["CREATIVO"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-21",
+            "workers": ["BUSTAMANTE", "Equipo Creativo"]
+          },
+          {
+            "title": "Sesiones en oratoria y media training - martes y jueves de 08:00 a 10:00 horas - durante 3 semanas (máximo)",
+            "labels": ["COACHING"],
+            "impact": "bajo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-22T08:00:00",
+            "workers": ["BUSTAMANTE", "Equipo Coaching"]
+          },
+          {
+            "title": "Tutoriales de Whatsapp y facebook.",
+            "labels": ["DIGITAL"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-23",
+            "workers": ["BUSTAMANTE", "Equipo Digital"]
+          }
+        ]
+      },
+      {
+        "name": "ZAIDA TREJO",
+        "cards": [
+          {
+            "title": "Entrenamiento de oratoria.",
+            "labels": ["COACHING"],
+            "impact": "bajo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-19T10:00:00",
+            "workers": ["ZAIDA TREJO", "Equipo Coaching"]
+          },
+          {
+            "title": "Sesion fotografica 7-9 personas. Sábado 24 de Enero con regidores.",
+            "labels": ["CREATIVO"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-24",
+            "workers": ["ZAIDA TREJO", "Equipo Creativo"]
+          }
+        ]
+      },
+      {
+        "name": "GUILLERMO ALLIAGA",
+        "cards": [
+          {
+            "title": "LANDING page para promocionar libro.",
+            "labels": ["DIGITAL"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-21",
+            "workers": ["GUILLERMO ALLIAGA", "Equipo Digital"]
+          },
+          {
+            "title": "Establecer un calendario de actividades para presentar el libro en al menos unos tres lugares, ejemplo universidad, en vivos, etc.",
+            "labels": ["EVENTO"],
+            "impact": "estrategico",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-22",
+            "workers": ["GUILLERMO ALLIAGA", "Equipo Operativo"]
+          },
+          {
+            "title": "Caricatura. Similar al modelo enviado. Plantear concepto y lo demás es IA",
+            "labels": ["CREATIVO"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-23",
+            "workers": ["GUILLERMO ALLIAGA", "Equipo Creativo"]
+          },
+          {
+            "title": "UN dashboard para ver la inversión y número de datos.",
+            "labels": ["DATA"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-24",
+            "workers": ["GUILLERMO ALLIAGA", "Equipo Data"]
+          },
+          {
+            "title": "Guillermo Alliaga, un tema urgente. Subir: nota web de lo de Loreto. Portada en facebook, cambio de perfil provisional, publicación de impacto. Video audiovisual.",
+            "labels": ["CRISIS", "PRIORIDAD", "NOTA WEB: LORETO", "PORTADA DE FACEBOOK"],
+            "impact": "crisis",
+            "status": "in_progress",
+            "objective": "Contener crisis y posicionar mensaje de respuesta.",
+            "links": ["https://drive.google.com/guillermo/urgente"],
+            "date": "2026-01-20",
+            "workers": ["GUILLERMO ALLIAGA", "Equipo Comms"]
+          }
+        ]
+      },
+      {
+        "name": "EDWARDS INFANTE",
+        "cards": [
+          {
+            "title": "Martes grabación de video desde las 10. Enfoque grabación.",
+            "labels": ["AUDIOVISUAL"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-20T10:00:00",
+            "workers": ["EDWARDS INFANTE", "Equipo Audiovisual"]
+          },
+          {
+            "title": "Documentación pendiente que pidió urgente.",
+            "labels": ["OPERATIVO"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-21",
+            "workers": ["EDWARDS INFANTE", "Equipo Operativo"]
+          }
+        ]
+      },
+      {
+        "name": "ESTRATEGAS GENERAL",
+        "cards": [
+          {
+            "title": "Todos tenemos que tener",
+            "labels": ["OPERATIVO"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-22",
+            "workers": ["ESTRATEGAS GENERAL", "Equipo Operativo"]
+          },
+          {
+            "title": "ESTUDIOS PERMANENTE",
+            "labels": ["ANALITICA"],
+            "impact": "operativo",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-23",
+            "workers": ["ESTRATEGAS GENERAL", "Equipo Analitica"]
+          }
+        ]
+      },
+      {
+        "name": "PROPUESTAS TÉCNICAS",
+        "cards": [
+          {
+            "title": "Yover de Cajamarca hoy",
+            "labels": ["CAMPO"],
+            "impact": "estrategico",
+            "status": "planned",
+            "checklists": [],
+            "date": "2026-01-19",
+            "workers": ["PROPUESTAS TÉCNICAS", "Equipo Operativo"]
+          }
+        ]
+      }
+    ]
+  }
+}

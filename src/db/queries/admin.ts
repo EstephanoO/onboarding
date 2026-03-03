@@ -10,7 +10,15 @@ export type AdminProfileRecord = {
 export async function listAdminOnboardingProfiles() {
   const pool = getPool();
   const result = await pool.query<AdminProfileRecord>(
-    "SELECT onboarding_profiles.user_id, users.email, onboarding_profiles.profile, onboarding_profiles.updated_at FROM public.onboarding_profiles JOIN public.users ON users.id = onboarding_profiles.user_id ORDER BY onboarding_profiles.updated_at DESC",
+    `
+      SELECT onboarding_records.created_by_user_id AS user_id,
+             users.email,
+             onboarding_records.context AS profile,
+             onboarding_records.updated_at
+      FROM onboarding_records
+      JOIN users ON users.id = onboarding_records.created_by_user_id
+      ORDER BY onboarding_records.updated_at DESC
+    `,
   );
   return result.rows;
 }
@@ -30,7 +38,7 @@ export async function deleteAdminClient(userId: string): Promise<AdminDeletedCli
       user_id: string;
       updated_at: string;
     }>(
-      "DELETE FROM public.onboarding_profiles WHERE user_id = $1 RETURNING user_id, updated_at",
+      "DELETE FROM onboarding_records WHERE created_by_user_id = $1 RETURNING created_by_user_id AS user_id, updated_at",
       [userId],
     );
     const userResult = await client.query<{
@@ -38,7 +46,7 @@ export async function deleteAdminClient(userId: string): Promise<AdminDeletedCli
       email: string;
       created_at: string;
     }>(
-      "DELETE FROM public.users WHERE id = $1 RETURNING id, email, created_at",
+      "DELETE FROM users WHERE id = $1 RETURNING id, email, created_at",
       [userId],
     );
     await client.query("COMMIT");

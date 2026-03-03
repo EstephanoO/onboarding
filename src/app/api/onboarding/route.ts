@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { OnboardingProfileSchema } from "@/src/db/onboarding-schema";
+import { OnboardingProfileSchema } from "@/src/onboarding/schema";
 import {
   getOnboardingProfile,
   listOnboardingProfiles,

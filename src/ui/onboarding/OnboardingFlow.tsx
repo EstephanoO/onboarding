@@ -1,17 +1,12 @@
 "use client";
 
-import { Suspense, lazy, useState, useCallback, useEffect, useRef } from "react";
+import { Suspense, lazy, useCallback, useEffect } from "react";
 import type { ComponentProps } from "react";
-import { useRouter } from "next/navigation";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "motion/react";
 import { ChevronLeft } from "lucide-react";
 
-import type { FlowOption, OnboardingContext } from "@/src/onboarding/types";
-import { getRoleOptionsByLevel, onboardingSteps } from "@/src/onboarding/steps";
-import { createLocalStorageAdapter } from "@/src/onboarding/storage";
-import { OnboardingTransformer } from "@/src/onboarding/transformer";
-import { createClientRecord, clientStorage } from "@/src/db/constants/clients";
-import { authStorage } from "@/src/auth/storage";
+import { getRoleOptionsByLevel, onboardingSteps } from "@/src/onboarding/config/steps";
+import { useOnboardingFlow } from "@/src/onboarding/hooks/useOnboardingFlow";
 
 import { ProgressBar } from "./ProgressBar";
 import { StepInfo } from "./StepInfo";
@@ -27,10 +22,6 @@ type StepMultipleChoiceProps = ComponentProps<
 >;
 
 type StepFormProps = ComponentProps<typeof import("./StepForm").StepForm>;
-
-type CompletionScreenProps = ComponentProps<
-  typeof import("./CompletionScreen").CompletionScreen
->;
 
 type StepSearchSelectValue = Parameters<StepSearchSelectProps["onNext"]>[0];
 type StepMultipleChoiceValue = Parameters<StepMultipleChoiceProps["onNext"]>[0];
@@ -78,7 +69,7 @@ const preloadStepAssets = (stepId?: string) => {
 };
 
 const StepLoading = () => (
-  <div className="w-full max-w-4xl rounded-3xl border border-zinc-800/80 bg-black/40 px-6 py-10 text-center text-sm text-zinc-400 animate-pulse">
+  <div className="w-full max-w-4xl animate-pulse rounded-3xl border border-border/80 bg-card/40 px-6 py-10 text-center text-sm text-muted-foreground">
     Cargando paso...
   </div>
 );
@@ -86,88 +77,19 @@ const StepLoading = () => (
 const DEFAULT_MAX_SELECTIONS = 999;
 const DEFAULT_MIN_SELECTIONS = 1;
 
-const PARTY_OPTIONS: FlowOption[] = [];
-let partyOptionsPromise: Promise<FlowOption[]> | null = null;
-
-const loadPartyOptions = async (): Promise<FlowOption[]> => {
-  if (PARTY_OPTIONS.length) {
-    return PARTY_OPTIONS;
-  }
-  if (!partyOptionsPromise) {
-    partyOptionsPromise = import("@/src/db/constants/partidos2").then(
-      (mod) =>
-        mod.partidosData.items.map((party) => ({
-          value: party.TxCodOp,
-          label: party.TxDesOp,
-          logoUrl: party.logoUrl,
-        })),
-    );
-  }
-  const options = await partyOptionsPromise;
-  PARTY_OPTIONS.push(...options);
-  return PARTY_OPTIONS;
-};
-
-const storage = createLocalStorageAdapter();
-
 export function OnboardingFlow() {
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [isComplete, setIsComplete] = useState(false);
-  const [onboardingData, setOnboardingData] = useState<OnboardingContext>(() =>
-    storage.load() || {},
-  );
-  const [partyOptions, setPartyOptions] = useState<FlowOption[]>(PARTY_OPTIONS);
-  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const router = useRouter();
-
-  const currentStep = onboardingSteps[currentStepIndex];
-  const canGoBack = currentStepIndex > 0 && !isComplete;
-  const nextStepId = onboardingSteps[currentStepIndex + 1]?.id;
-
-  useEffect(() => {
-    if (saveTimeoutRef.current) {
-      clearTimeout(saveTimeoutRef.current);
-    }
-    saveTimeoutRef.current = setTimeout(() => {
-      if (typeof window === "undefined") return;
-      const idleCallback = window.requestIdleCallback ?? null;
-      if (idleCallback) {
-        idleCallback(() => storage.save(onboardingData), { timeout: 500 });
-      } else {
-        storage.save(onboardingData);
-      }
-    }, 300);
-    return () => {
-      if (saveTimeoutRef.current) {
-        clearTimeout(saveTimeoutRef.current);
-      }
-    };
-  }, [onboardingData]);
-
-  useEffect(() => {
-    let isActive = true;
-    if (currentStep?.id === "politicalParty") {
-      loadPartyOptions()
-        .then((options) => {
-          if (isActive) {
-            setPartyOptions(options);
-          }
-        })
-        .catch(() => null);
-    }
-
-    if (currentStep?.id === "politicalRole") {
-      if (typeof window !== "undefined") {
-        window.requestIdleCallback?.(() => {
-          void loadPartyOptions();
-        });
-      }
-    }
-
-    return () => {
-      isActive = false;
-    };
-  }, [currentStep?.id]);
+  const {
+    currentStep,
+    currentStepIndex,
+    isComplete,
+    onboardingData,
+    partyOptions,
+    nextStepId,
+    isFinishing,
+    handleStepData,
+    handleBack,
+    handleFinish,
+  } = useOnboardingFlow();
 
   useEffect(() => {
     if (!nextStepId || typeof window === "undefined") return;
@@ -178,95 +100,6 @@ export function OnboardingFlow() {
       preloadStepAssets(nextStepId);
     }
   }, [nextStepId]);
-
-  const handleStepData = useCallback(
-    (stepData?: unknown) => {
-      if (!currentStep) return;
-
-      if (stepData !== undefined) {
-        setOnboardingData((prev) => ({
-          ...prev,
-          [currentStep.id]: stepData,
-        }));
-      }
-
-      if (currentStep.id === "politicalLevel") {
-        setOnboardingData((prev) => {
-          const next = { ...prev };
-          delete next.politicalRole;
-          delete next.politicalParty;
-          return next;
-        });
-      }
-
-      if (currentStep.id === "politicalRole") {
-        setOnboardingData((prev) => {
-          const next = { ...prev };
-          delete next.politicalParty;
-          return next;
-        });
-      }
-
-      if (currentStep.id === "campaignStrategy") {
-        setOnboardingData((prev) => {
-          const next = { ...prev };
-          delete next.strategyAssignments;
-          delete next.strategyCombination;
-          return next;
-        });
-      }
-
-      setCurrentStepIndex((prev) => {
-        const nextIndex = Math.min(prev + 1, onboardingSteps.length - 1);
-        return nextIndex;
-      });
-
-      const isLastStep = currentStepIndex + 1 >= onboardingSteps.length;
-      const shouldSkipCombination =
-        currentStep.id === "campaignStrategy" && stepData !== "MIXTO";
-
-      if (shouldSkipCombination) {
-        setCurrentStepIndex((prev) => {
-          const jumpIndex = Math.min(prev + 2, onboardingSteps.length - 1);
-          return jumpIndex;
-        });
-      }
-
-      if (isLastStep || shouldSkipCombination) {
-        const finalIndex = shouldSkipCombination
-          ? currentStepIndex + 2
-          : currentStepIndex + 1;
-        if (finalIndex >= onboardingSteps.length) {
-          setIsComplete(true);
-        }
-      }
-    },
-    [currentStep, currentStepIndex],
-  );
-
-  const handleBack = useCallback(() => {
-    if (!canGoBack) return;
-    setCurrentStepIndex((prev) => Math.max(prev - 1, 0));
-  }, [canGoBack]);
-
-  const handleFinish = useCallback(async () => {
-    const campaignPlan = OnboardingTransformer.toCampaignPlan(onboardingData);
-    storage.save(onboardingData);
-    storage.savePlan(campaignPlan);
-    const clientRecord = createClientRecord(campaignPlan);
-    clientStorage.save(clientRecord);
-
-    const session = authStorage.load();
-    if (session) {
-      await fetch("/api/onboarding", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: session.userId, profile: onboardingData }),
-      });
-    }
-
-    router.push("/dashboard");
-  }, [onboardingData, router]);
 
   const getStepKey = useCallback(
     (step: typeof currentStep) => {
@@ -283,7 +116,7 @@ export function OnboardingFlow() {
   );
 
   if (!currentStep) {
-    return <div className="text-white">Error: Step not found</div>;
+    return <div className="text-foreground">Error: Step not found</div>;
   }
 
   return (
@@ -299,7 +132,7 @@ export function OnboardingFlow() {
                 whileHover={{ scale: 1.05, x: -5 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleBack}
-                className="flex items-center gap-2 text-zinc-400 hover:text-amber-400 transition-colors mb-4 sm:mb-6 group touch-manipulation min-h-[44px]"
+                className="mb-4 flex min-h-[44px] items-center gap-2 text-muted-foreground transition-colors hover:text-accent-amber sm:mb-6 group touch-manipulation"
               >
                 <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                 <span className="text-sm sm:text-base">Volver</span>
@@ -316,7 +149,11 @@ export function OnboardingFlow() {
             <AnimatePresence mode="wait">
               {isComplete ? (
                 <Suspense fallback={<StepLoading />}>
-                  <CompletionScreen key="complete" onFinish={handleFinish} />
+                  <CompletionScreen
+                    key="complete"
+                    onFinish={handleFinish}
+                    isLoading={isFinishing}
+                  />
                 </Suspense>
               ) : (
                 <m.div

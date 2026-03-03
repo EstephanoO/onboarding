@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "post_id": 1,
+    "sentiment": "POSITIVO",
+    "score": 78,
+    "comment": "Gran mensaje, seguimos firmes contigo."
+  },
+  {
+    "id": 2,
+    "post_id": 1,
+    "sentiment": "NEUTRO",
+    "score": 52,
+    "comment": "Cuando presentas el plan completo?"
+  },
+  {
+    "id": 3,
+    "post_id": 2,
+    "sentiment": "ALERTA",
+    "score": 38,
+    "comment": "No estoy de acuerdo con esa propuesta."
+  },
+  {
+    "id": 4,
+    "post_id": 2,
+    "sentiment": "POSITIVO",
+    "score": 71,
+    "comment": "Muy bien explicado, seguimos atentos."
+  },
+  {
+    "id": 5,
+    "post_id": 3,
+    "sentiment": "NEUTRO",
+    "score": 57,
+    "comment": "Necesitamos mas detalle sobre formalizacion."
+  }
+]

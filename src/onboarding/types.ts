@@ -1,76 +1,16 @@
-import { z } from "zod";
-
-export const PoliticalLevelSchema = z.enum([
-  "GOBIERNO_LOCAL",
-  "PARLAMENTARIO",
-  "PRESIDENCIAL",
-]);
-
-export const RoleSchema = z.enum(["candidato", "estratega"]);
-
-export const PoliticalRoleSchema = z.enum([
-  "gobernador_regional",
-  "alcalde_provincial",
-  "alcalde_distrital",
-  "senador_nacional",
-  "senador_distrito_multiple",
-  "diputado",
-  "parlamentario_andino",
-  "presidente",
-]);
-
-export const StrategySchema = z.enum([
-  "territorial",
-  "digital",
-  "movilizacion",
-  "alianzas",
-  "legal",
-]);
-
-export const CampaignStrategySchema = z.enum([
-  "RACIONAL",
-  "EMOTIVA",
-  "INSTINTIVA",
-  "MIXTO",
-]);
-
-export const CampaignTypeSchema = z.enum(["OFICIAL", "NO_OFICIAL"]);
-
-export const StepTypeSchema = z.enum([
-  "info",
-  "single-select",
-  "multi-select",
-  "form",
-  "drag-drop",
-]);
-
-export const StrategyAssignmentSchema = z.object({
-  strategy: StrategySchema,
-  campaignType: CampaignTypeSchema,
-});
-
-export const OnboardingContextSchema = z.object({
-  role: RoleSchema.optional(),
-  politicalLevel: PoliticalLevelSchema.optional(),
-  politicalRole: PoliticalRoleSchema.optional(),
-  politicalParty: z.string().min(1).optional(),
-  campaignStrategy: CampaignStrategySchema.optional(),
-  strategyCombination: z.string().min(1).optional(),
-  strategyAssignments: z.array(StrategyAssignmentSchema).optional(),
-  campaignProfile: z
-    .object({
-      firstName: z.string().min(1),
-      lastName: z.string().min(1),
-      birthDate: z.string().min(1),
-      gender: z.string().min(1),
-      birthPlace: z.string().min(1),
-      residence: z.string().min(1),
-      facebookUrl: z.string().optional(),
-      tiktokUrl: z.string().optional(),
-      instagramUrl: z.string().optional(),
-    })
-    .optional(),
-});
+import type { z } from "zod";
+import {
+  CampaignStrategySchema,
+  CampaignTypeSchema,
+  OnboardingContextSchema,
+  OnboardingProfileSchema,
+  PoliticalLevelSchema,
+  PoliticalRoleSchema,
+  RoleSchema,
+  StepTypeSchema,
+  StrategyAssignmentSchema,
+  StrategySchema,
+} from "@/src/onboarding/schema";
 
 export type PoliticalLevel = z.infer<typeof PoliticalLevelSchema>;
 export type Role = z.infer<typeof RoleSchema>;
@@ -81,6 +21,7 @@ export type CampaignType = z.infer<typeof CampaignTypeSchema>;
 export type StepType = z.infer<typeof StepTypeSchema>;
 export type StrategyAssignment = z.infer<typeof StrategyAssignmentSchema>;
 export type OnboardingContext = z.infer<typeof OnboardingContextSchema>;
+export type OnboardingProfile = z.infer<typeof OnboardingProfileSchema>;
 
 export type FlowOption = {
   value: string;

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 501,
+    "competitor_id": "contrincante-1",
+    "post_id": 101,
+    "sentiment": "POSITIVO",
+    "score": 76,
+    "comment": "Buena iniciativa para el barrio."
+  },
+  {
+    "id": 502,
+    "competitor_id": "contrincante-1",
+    "post_id": 102,
+    "sentiment": "NEUTRO",
+    "score": 54,
+    "comment": "Falta mas detalle de propuestas."
+  },
+  {
+    "id": 503,
+    "competitor_id": "contrincante-2",
+    "post_id": 201,
+    "sentiment": "ALERTA",
+    "score": 40,
+    "comment": "No estoy convencido con esa propuesta."
+  },
+  {
+    "id": 504,
+    "competitor_id": "contrincante-2",
+    "post_id": 202,
+    "sentiment": "POSITIVO",
+    "score": 72,
+    "comment": "Buen mensaje para emprendedores."
+  },
+  {
+    "id": 505,
+    "competitor_id": "contrincante-3",
+    "post_id": 301,
+    "sentiment": "NEUTRO",
+    "score": 58,
+    "comment": "Esperamos resultados concretos."
+  }
+]
